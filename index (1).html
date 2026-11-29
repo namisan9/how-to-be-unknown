@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Avoid Being Known by the Machine</title>
+<meta name="description" content="A checklist for keeping your life a little less legible to the machine.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Jacquard+24&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --c1: #c4608f;
+    --c2: #7b72ad;
+    --c3: #7d5aa6;
+    --c4: #557a35;
+    --radius: 18px;
+    --popup-ink: #3b1f6b;
+    --done-ink: #a68bea;
+    --loop-speed: 24s;
+    --swirl: url("data:image/png;base64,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");
+    --p: 0;
+    --ink: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; min-height: 100%; }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    transition: color .8s ease;
+  }
+
+  /* ---------- moving background ---------- */
+  .bg, .wash {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+  }
+  .bg {
+    background:
+      radial-gradient(ellipse at 85% 95%, var(--c4) 0%, transparent 45%),
+      linear-gradient(115deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c1), var(--c3));
+    background-size: 100% 100%, 400% 400%;
+    animation: drift var(--loop-speed) ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    0%   { background-position: 0 0, 0% 30%; }
+    33%  { background-position: 0 0, 60% 70%; }
+    66%  { background-position: 0 0, 100% 40%; }
+    100% { background-position: 0 0, 30% 100%; }
+  }
+
+  .wash {
+    z-index: -1;
+    background: #fbf8ff;
+    opacity: calc(var(--p) * 0.86);
+    transition: opacity .8s ease;
+  }
+
+  /* ---------- top menu ---------- */
+  nav.menu {
+    margin-bottom: clamp(28px, 3.5vw, 56px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 0 clamp(20px, 5.5vw, 130px);
+  }
+  nav.menu a {
+    color: inherit;
+    text-decoration: none;
+    font-size: clamp(14px, 1.15vw, 19px);
+    padding: 20px 0;
+    opacity: .95;
+    justify-self: center;
+    text-align: center;
+  }
+  nav.menu a:first-child { justify-self: start; text-align: left; }
+  nav.menu a:last-child  { justify-self: end;   text-align: right; }
+  nav.menu a:hover, nav.menu a:focus-visible { text-decoration: underline; text-underline-offset: 5px; }
+  nav.menu { --line: color-mix(in srgb, var(--ink) 75%, transparent); }
+
+  /* ---------- title ---------- */
+  h1 {
+    font-family: "Jacquard 24", serif;
+    font-weight: 400;
+    text-align: center;
+    font-size: clamp(28px, 4.6vw, 84px);
+    line-height: 1;
+    margin: clamp(32px, 4vw, 64px) 20px clamp(24px, 3vw, 44px);
+  }
+  h1 .sparkle { width: .9em; height: .9em; display: inline-block; vertical-align: -0.12em; }
+  h1 .nowrap { white-space: nowrap; }
+  h1 .dots { font-size: .8em; letter-spacing: .05em; }
+
+  /* ---------- main layout ---------- */
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4vw;
+    padding: 0 clamp(20px, 5.5vw, 130px) 48px;
+    align-items: center;
+  }
+
+  /* ---------- checklist panel ---------- */
+  .panel {
+    position: relative;
+    background: rgba(255, 255, 255, calc(0.2 * (1 - var(--p))));
+    border: 1px solid color-mix(in srgb, var(--done-ink) calc(var(--p) * 100%), transparent);
+    height: max(420px, calc(100vh - 330px));
+    border-radius: var(--radius);
+    overflow-y: auto;
+    padding: 28px 40px 28px 32px;
+    transition: background .8s ease, border-color .8s ease;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink) transparent;
+  }
+  .panel::-webkit-scrollbar { width: 6px; }
+  .panel::-webkit-scrollbar-track { background: transparent; margin: 30px 0; }
+  .panel::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 6px; }
+
+  .group + .group { margin-top: 34px; }
+  .group h2 {
+    font-family: "Jacquard 24", serif;
+    font-weight: 400;
+    font-size: clamp(24px, 2vw, 32px);
+    margin: 0 0 14px;
+  }
+  .group ul { list-style: none; margin: 0; padding: 0; }
+  .group li + li { margin-top: 18px; }
+
+  .item {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    font-size: clamp(15px, 1.05vw, 18px);
+    line-height: 1.3;
+  }
+  .item input {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    width: 20px; height: 20px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    color: inherit;
+    background: transparent;
+  }
+  .item input::before {
+    content: "";
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    transform: scale(0);
+    transition: transform .2s ease;
+  }
+  .item input:checked::before { transform: scale(1); }
+  .item input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .item input:checked + span { text-decoration: line-through; text-decoration-thickness: 1px; }
+  .item a { color: inherit; text-underline-offset: 3px; }
+
+  .progress {
+    margin-top: 34px;
+    font-size: 13px;
+    opacity: .8;
+  }
+  .progress button {
+    background: none; border: 0; padding: 0; color: inherit;
+    font: inherit; text-decoration: underline; cursor: pointer;
+  }
+
+  /* ---------- swirl illustration ---------- */
+  .swirl {
+    justify-self: center;
+    width: min(100%, 520px);
+    aspect-ratio: 720 / 556;
+    background: var(--ink);
+    -webkit-mask: var(--swirl) center / contain no-repeat;
+            mask: var(--swirl) center / contain no-repeat;
+    transition: background .8s ease;
+  }
+
+  /* ---------- pop-up essays ---------- */
+  dialog.essay {
+    border: 0;
+    padding: 0;
+    width: min(1100px, 92vw);
+    border-radius: var(--radius);
+    max-height: 82vh;
+    background: #fff;
+    color: var(--popup-ink);
+    box-shadow: 0 10px 60px rgba(40, 10, 60, .25);
+    overflow: hidden;
+  }
+  dialog.essay::backdrop { background: rgba(40, 20, 60, .15); }
+  dialog.essay .essay-inner {
+    position: relative;
+    padding: 34px 34px 40px;
+    overflow-y: auto;
+    max-height: 82vh;
+  }
+  dialog.essay h2 {
+    font-family: "Jacquard 24", serif;
+    font-weight: 400;
+    font-size: clamp(28px, 2.6vw, 44px);
+    margin: 0 48px 36px 0;
+    line-height: 1;
+  }
+  dialog.essay p {
+    font-size: clamp(15px, 1.05vw, 18px);
+    line-height: 1.45;
+    margin: 0 0 1.1em;
+    max-width: 75ch;
+  }
+  dialog.essay a { color: inherit; }
+  dialog.essay h3 {
+    font-family: "Jacquard 24", serif;
+    font-weight: 400;
+    font-size: clamp(24px, 2vw, 32px);
+    margin: 1.6em 0 .4em;
+  }
+  dialog.essay h2 + h3 { margin-top: 0; }
+  dialog.essay ul.sources { margin: 0 0 1.8em; padding-left: 1.2em; max-width: 80ch; }
+  dialog.essay ul.sources li {
+    font-size: clamp(15px, 1.05vw, 18px);
+    line-height: 1.4;
+    margin: 0 0 .7em;
+  }
+  dialog.essay .close {
+    position: absolute;
+    top: 22px; right: 28px;
+    background: none; border: 0; cursor: pointer;
+    font-family: "Jacquard 24", serif;
+    font-size: 40px; line-height: 1;
+    color: var(--popup-ink);
+    padding: 4px 8px;
+  }
+
+  /* ---------- version footer ---------- */
+  footer.version {
+    border-top: 1px solid color-mix(in srgb, var(--ink) 75%, transparent);
+    margin-top: 8px;
+    padding: 18px clamp(20px, 5.5vw, 130px) 28px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    opacity: .85;
+  }
+
+  /* ---------- small screens ---------- */
+  @media (max-width: 800px) {
+    main { grid-template-columns: 1fr; }
+    .swirl { order: -1; width: 60%; }
+    .panel { height: auto; overflow: visible; padding: 24px 20px; }
+    nav.menu { padding: 0 20px; gap: 10px; }
+    nav.menu a { font-size: 13px; padding: 16px 0; }
+    footer.version { padding: 16px 20px 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="wash" aria-hidden="true"></div>
+
+<h1>
+  <span class="nowrap" aria-hidden="true"><svg class="sparkle" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg><span class="dots">˚.</span></span>
+  How to Avoid Being Known by the
+  <span class="nowrap">Machine <span class="dots" aria-hidden="true">˚.</span><svg aria-hidden="true" class="sparkle" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg></span>
+</h1>
+
+<!-- ===================== MENU ===================== -->
+<nav class="menu">
+  <a href="#knows">What the Machine Knows</a>
+  <a href="#matters">Why It Matters</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<main>
+  <div class="panel" id="checklist">
+
+    <!-- ===================== CHECKLIST STARTS HERE ===================== -->
+
+    <section class="group">
+      <h2>Money</h2>
+      <ul>
+        <li>Use cash to pay friends/associates.</li>
+        <li>Use an unregistered metro (OMNY in NYC, etc.) card.</li>
+        <li>Turn off autopay.</li>
+        <li>Freeze your credit with each of the big credit unions (Equifax, Experian, and TransUnion) to prevent new financial footprints from being logged or sold.</li>
+        <li>Bank with a local credit union.</li>
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2>Devices/Phones</h2>
+      <ul>
+        <li>Turn off location/gps for all apps.</li>
+        <li>Audit all of your device’s permissions across apps.</li>
+        <li>Disable any voice-to-text features (including Siri,etc.).</li>
+        <li>Avoid using Smart TVs, especially LG and Samsung.</li>
+        <li>Avoid using smart speakers/clocks/thermostats (such as Alexa devices).</li>
+        <li>Avoid using hardware received from your employer for personal use.</li>
+        <li>Avoid using security cameras, especially inside the home.</li>
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2>Internet Browsing</h2>
+      <ul>
+        <li>Avoid using Google Chrome or Safari. Opt instead into browsers like DuckDuckGo or Firefox.</li>
+        <li>Avoid using Google/Yahoo search. Instead use a browser like DuckDuckGo.</li>
+        <li>Mask your IP: Never browse the internet without a trusted, no-logs VPN or the <a href="https://www.torproject.org" target="_blank" rel="noopener">Tor browser</a>. <a href="https://mullvad.net" target="_blank" rel="noopener">Mullvad VPN</a> is commonly recommended.</li>
+        <li>Use Adblockers (<a href="https://ublockorigin.com" target="_blank" rel="noopener">uBlock Origin</a>, etc.).</li>
+        <li>Clear cookies using cookie-clearing/whitelisting plugins, such as Cookie Autodelete on Firefox.</li>
+        <li>Audit the permissions your device gives to individual websites.</li>
+        <li>Block <a href="https://en.wikipedia.org/wiki/HTTP_cookie#Third-party_cookie" target="_blank" rel="noopener">third party cookies</a>.</li>
+        <li>Use the <a href="#" target="_blank" rel="noopener">Direct Links</a> extension to circumvent common Google/Facebook click tracking techniques.</li>
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2>Communication</h2>
+      <ul>
+        <li>Enforce end-to-end encryption – use <a href="https://signal.org" target="_blank" rel="noopener">Signal</a>, set up a private server, etc.</li>
+        <li>Replace Facebook/IG/Twitter/Snapchat groupchats with a secure messenger (eg. Signal) group chats.</li>
+        <li>Avoid using event apps like Partiful or Pie (which both claim to not sell your data, but that doesn’t guarantee that the data won’t come out).</li>
+        <li>Use Signal to share phone-size files with other Signal users.</li>
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2>Email</h2>
+      <ul>
+        <li>Use a non-google email, such as a <a href="https://proton.me/mail" target="_blank" rel="noopener">Proton email</a>.</li>
+        <li>Turn off “show remote images/content” and other “preview” features in your mail, RSS reader.</li>
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2>Social Media</h2>
+      <ul>
+        <li>Make all your accounts private.</li>
+        <li>Use a mobile browser for most apps, especially Instagram and TikTok.</li>
+        <li>Turn off contact syncing.</li>
+        <li>Use false information when making accounts (for example, throwawayemail addresses, false birthdays, false names, etc.).</li>
+        <li>Avoiding tagging locations on posts.</li>
+        <li>Opt-out, delete, and disable any personalization feature on Google, Facebook, Twitter, etc. Find out how to opt out of various platforms on <a href="https://simpleoptout.com" target="_blank" rel="noopener">Simple Opt Out</a>.</li>
+        <li>Audit/revoke your social network account "Connected Apps" settings for apps you don't use (for Google, Facebook, Twitter, etc.).</li>
+        <li>Only friend/allow follows from real accounts.</li>
+        <li>Revoke all hardware permissions.</li>
+        <li>Upload SSs of images instead of the direct image itself.</li>
+        <li>Turn off activity status.</li>
+        <li>Uncheck similar account suggestions.</li>
+        <li>Submit a "Right to Object" Form (for AI Training).</li>
+        <li>On Meta, toggle off “Posts and Reels Reuse”.</li>
+        <li>Turn off tracking cookies.</li>
+        <li>Clear previous activity history and disconnect future activity.</li>
+        <li>Make sure you can actually delete your account after signing up. Use <a href="https://justdeleteme.xyz" target="_blank" rel="noopener">Just delete me</a>’s service so it warns you on how difficult it is to delete an account on the platform you’re considering.</li>
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2>Passwords</h2>
+      <ul>
+        <li>Use PIN only for device access, avoid FaceID/TouchID.</li>
+        <li>Use strong, unique passwords for each platform you use. Use a password manager to manage them if necessary.</li>
+        <li>Generate random passphrases for your password reset questions (basic facts about you can be found online).</li>
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2>Streaming</h2>
+      <ul>
+        <li>Turn off “Recommended for You” features on Streaming Services.</li>
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2>Software/Web Tools</h2>
+      <ul>
+        <li>Avoid using Google Drive/Dropbox. Use alternatives such as <a href="https://pad.riseup.net" target="_blank" rel="noopener">pad.RiseUp.net</a> or <a href="https://share.riseup.net" target="_blank" rel="noopener">share.RiseUp.net</a>.</li>
+        <li>Use <a href="https://meet.jit.si" target="_blank" rel="noopener">Jitsi</a> over Zoom.</li>
+      </ul>
+    </section>
+
+    <section class="group">
+      <h2>How to Disappear FR FR</h2>
+      <ul>
+        <li>Delete social media.</li>
+        <li>Use a linux machine.</li>
+        <li>Avoid using Apple products entirely.</li>
+        <li>Scrub personal data and opt out from Databroker/vendor sites, such as Spokeo/PeopleSearch/Pipl.com, etc.</li>
+        <li>In addition to a password/secrets manager, use an identity manager such as SQRL, when available.</li>
+        <li>Use a data broker scrubber, such as <a href="https://privacyduck.com" target="_blank" rel="noopener">Privacy Duck</a>.</li>
+        <li>Tape or sticker over your webcam to frustrate video recording.</li>
+        <li>Take a headset (headphones + microphone), chop off the wiring below the sensors, and plug into your headset jack to frustrate audio recordings.</li>
+        <li>Use a USB “condom” to ensure only power flows into (or out of) the device such as <a href="#" target="_blank" rel="noopener">this</a>.</li>
+        <li>Enable DNS over TLS support in your devices, if available.</li>
+        <li>If you need to use a credit-card to buy something, use a random credit-card for each service, for ex. A <a href="https://privacy.com" target="_blank" rel="noopener">privacy card</a>.</li>
+        <li>Use temporary emails/identities when making temporary use of services.</li>
+        <li>Avoid using hardware received from your employer for personal use.</li>
+        <li>Check the validity of the lock icon in your Web browser’s address bar (TLS certificate validation practices).</li>
+        <li>Use a VPN such as OpenVPN, Wireguard, Outline VPN.</li>
+        <li>Turn off JavaScript using blockers such as ScriptSafe and re-enable it only on sites you purposefully visit.</li>
+        <li>Use HTTPS Everywhere so you make sure you send data to the service using HTTPS and not HTTP.</li>
+      </ul>
+    </section>
+
+    <!-- ===================== CHECKLIST ENDS HERE ===================== -->
+
+    <p class="progress"><span id="count"></span> · <button type="button" id="reset">start over</button></p>
+  </div>
+
+  <div class="swirl" role="img" aria-label="pixel swirl illustration"></div>
+</main>
+
+<!-- ===================== VERSION ===================== -->
+<footer class="version">
+  <span>version 2.8</span>
+  <span>last updated November 29, 2026</span>
+</footer>
+
+
+<!-- ===================== ESSAYS START HERE ===================== -->
+
+<dialog class="essay" id="knows">
+  <h2>What the Machine Knows</h2>
+
+  <h3>Social Media</h3>
+  <p>Social media more overtly gathers the information you explicitly provide, such as name, birthdate, location, relationship status, and gender. But social media is profitable because it is intended to discover and sell data that you unintentionally provide. It can identify and track IP addresses, device ID numbers, the networks you use, accounts associated with you, people associated with you (with increasing levels of detail the more you interact), messages you send, messages others send you, themes from the content you interact with (including political themes), transactions you make on their platform, the nearby cell towers you use, and metadata on the photos you upload.</p>
+
+  <h3>Smart Devices</h3>
+  <p>Smart devices are slowly and surely gathering information about you. This includes Smart Phones, Smart Watches, Smart Speakers, Smart Fridges, Smart Home Devices, Smart TVs, and Security Cameras. Through these devices, companies can track political interests, your location, what you’re watching (through Automatic Content Recognition), video information, audio data, email addresses, payment information, and phone numbers.</p>
+
+  <h3>Palantir</h3>
+  <p>While Palantir as a company does not <a href="https://www.palantir.com/palantir-is-still-not-a-data-company/" target="_blank" rel="noopener">gather and store data</a>, its software can be used (by governments, intelligence agencies, insurance companies, etc.) to improve data pipelines and create profiles on people based on IP addresses, browser/operating system details, cookie and mobile device IDs, Wi-Fi data, authentication credentials, interactions with websites/emails, billing and payment details, financial transactions, government ID information, law enforcement records, health information, and more.</p>
+</dialog>
+
+<dialog class="essay" id="matters">
+  <h2>Why It Matters</h2>
+
+  <p>Right now, “the machine” (big tech, large companies, the government, intelligence agencies, bad actors, etc.) knows more about you than you ever consented to. It lures you into sharing more about yourself because of the ease and connection it can provide to you. You get 10% off from a purchase when you share your email address. You can get exact directions to a destination when you share your location. You can re-connect with friends when you post updates about your life. You can use your phone (instead of a card) to pay for things. It can be tempting to see the exchange of your personal information as worth it for the benefits it can provide.</p>
+
+  <p>However, your data can be and is used to take away your power.</p>
+
+  <p>When your data is known, it can be used to influence you. The data you intentionally and unintentionally provide the machine is sold to the highest bidder. From <a href="https://www.brennancenter.org/our-work/analysis-opinion/online-political-spending-2024" target="_blank" rel="noopener">targeted political ads</a> to <a href="https://thedecisionlab.com/insights/consumer-insights/chained-to-the-algorhythm-how-spotify-standardizes-our-listening" target="_blank" rel="noopener">algorithms that shape your taste</a>, you can be slowly brainwashed into having opinions, supporting decisions, and taking actions in service of “the machine.”</p>
+
+  <p>When your data is known, it can be used to track you. The machine can figure out everything about you: where you physically are, what you do in your free time, who your friends are, what you watch, etc. We all have done things or been places we didn’t want people to know about. When your data is readily trackable, this level of privacy is impossible.</p>
+
+  <p>When your data is known, it can be used to harm you. There are plenty of bad actors in this world who will buy or steal your data to harass, phish, or scam you. The machine doesn’t properly <a href="https://privacyrights.org/data-brokers" target="_blank" rel="noopener">vet who it sells your data to</a>, and even companies with the best security systems in the world regularly leak data due to <a href="https://www.totalassure.com/blog/cyber-attack-statistics-by-year-2020-2026" target="_blank" rel="noopener">cybersecurity attacks</a>. When the machine has your data, it can come up with very ingenuitive and personalized ways to hurt you.</p>
+
+  <p>Using data to take away autonomy is nothing new. Historically, we’ve seen the ways that data can be used to destroy lives, movements, and communities – think of <a href="https://www.aclu.org/documents/more-about-fbi-spying" target="_blank" rel="noopener">COINTELPRO</a>, <a href="https://www.theguardian.com/uk-news/2014/jul/24/special-demonstration-squad-undercover-unit-analysis" target="_blank" rel="noopener">Special Demonstration Squad</a>, <a href="https://plancondor.org/en/historical-context" target="_blank" rel="noopener">Operation Condor</a>, amongst many other examples. We would be kidding ourselves to think that similar practices are not taking place today.</p>
+
+  <p>Your data can and will be used to control you, despite any illusion of freedom you might have. Taking control over your data is the first step to truly regaining your autonomy in a world full of people who want to control you and extract from you.</p>
+</dialog>
+
+<dialog class="essay" id="sources">
+  <h2>Sources</h2>
+
+  <ul class="sources">
+    <li><a href="https://www.wired.com/story/palantir-what-the-company-does/" target="_blank" rel="noopener">What Does Palantir Actually Do?</a> — WIRED</li>
+    <li><a href="https://ourfinancialsecurity.org/news/blog-big-banks-big-tech-big-data-people-left-vulnerable-to-the-relentless-commodification-of-their-sensitive-data/" target="_blank" rel="noopener">Big Banks, Big Tech, Big Data: People Left Vulnerable to the Relentless Commodification of their Sensitive Data</a> — Americans for Financial Reform</li>
+    <li><a href="https://epic.org/issues/consumer-privacy/data-brokers/" target="_blank" rel="noopener">Data Brokers</a> — EPIC</li>
+    <li><a href="https://privacyrights.org/data-brokers" target="_blank" rel="noopener">Data Brokers</a> — Privacy Rights Clearinghouse</li>
+    <li><a href="https://www.mcafee.com/blogs/privacy-identity-protection/what-do-social-media-companies-know-about-you/" target="_blank" rel="noopener">What Do Social Media Companies Know About You?</a> — McAfee</li>
+  </ul>
+
+  <ul class="sources">
+    <li><a href="https://www.malwarebytes.com/cybersecurity/computer/what-are-tracking-cookies" target="_blank" rel="noopener">What are tracking cookies</a> — Malwarebytes</li>
+    <li><a href="https://www.mozilla.org/en-US/products/vpn/resource-center/5-reasons-you-should-use-a-vpn/" target="_blank" rel="noopener">5 reasons you should use a VPN</a> — Mozilla</li>
+    <li><a href="https://www.theregister.com/security/2025/01/29/safari-chrome-at-risk-of-data-theft-on-apple-silicon/1335050" target="_blank" rel="noopener">SLAP, Apple, and FLOP: Safari, Chrome at risk of data theft on iPhone, Mac, iPad Silicon</a> — The Register</li>
+    <li><a href="https://www.totalassure.com/blog/cyber-attack-statistics-by-year-2020-2026" target="_blank" rel="noopener">Cyber Attack Statistics by Year: 2020-2026 Data Reveals Unprecedented Growth in Global Threats</a> — Total Assure</li>
+  </ul>
+
+  <ul class="sources">
+    <li><a href="https://arstechnica.com/information-technology/2017/05/theres-a-spike-in-android-apps-that-covertly-listen-for-inaudible-sounds-in-ads/" target="_blank" rel="noopener">More Android phones than ever are covertly listening for inaudible sounds in ads</a> — Ars Technica</li>
+    <li><a href="https://www.theguardian.com/technology/2019/jul/26/apple-contractors-regularly-hear-confidential-details-on-siri-recordings" target="_blank" rel="noopener">Apple contractors ‘regularly hear confidential details’ on Siri recordings</a> — The Guardian</li>
+    <li><a href="https://www.nytimes.com/wirecutter/reviews/advice-smart-devices-data-tracking/" target="_blank" rel="noopener">Yes, Your TV Is Probably Spying on You. Your Fridge, Too. Here’s What They Know.</a> — Wirecutter</li>
+    <li><a href="https://digiday.com/future-of-tv/wtf-is-automatic-content-recognition/" target="_blank" rel="noopener">WTF is automatic content recognition?</a> — Digiday</li>
+    <li><a href="https://arxiv.org/pdf/2409.06203" target="_blank" rel="noopener">Watching TV with the Second-Party: A First Look at Automatic Content Recognition Tracking in Smart TVs</a> — arXiv</li>
+    <li><a href="https://privacyrights.org/consumer-guides/workplace-privacy-and-employee-monitoring" target="_blank" rel="noopener">Workplace Privacy and Employee Monitoring</a> — Privacy Rights Clearinghouse</li>
+  </ul>
+
+  <ul class="sources">
+    <li><a href="https://www.wired.com/story/netflix-data-tracking-privacy/" target="_blank" rel="noopener">Netflix data tracking and privacy</a> — WIRED</li>
+    <li><a href="https://thedecisionlab.com/insights/consumer-insights/chained-to-the-algorhythm-how-spotify-standardizes-our-listening" target="_blank" rel="noopener">How Spotify’s Recommender Algorithm Quietly Reshapes Your Taste</a> — The Decision Lab</li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11373151/" target="_blank" rel="noopener">Social Drivers and Algorithmic Mechanisms on Digital Media</a> — Perspectives on Psychological Science</li>
+  </ul>
+
+  <ul class="sources">
+    <li><a href="https://www.aclu.org/documents/more-about-fbi-spying" target="_blank" rel="noopener">More About FBI Spying</a> — ACLU</li>
+    <li><a href="https://www.theguardian.com/uk-news/2014/jul/24/special-demonstration-squad-undercover-unit-analysis" target="_blank" rel="noopener">Special Demonstration Squad: unit which vanished into undercover world</a> — The Guardian</li>
+    <li><a href="https://plancondor.org/en/historical-context" target="_blank" rel="noopener">Historical Context</a> — Plan Cóndor</li>
+  </ul>
+
+  <ul class="sources">
+    <li><a href="https://puppyworld.io/threat" target="_blank" rel="noopener">threat</a> — puppyworld.io</li>
+    <li><a href="https://github.com/AnarchoTechNYC/meta/wiki/Persona-based-training-matrix" target="_blank" rel="noopener">Persona based training matrix</a> — AnarchoTechNYC</li>
+  </ul>
+</dialog>
+
+<!-- ===================== ESSAYS END HERE ===================== -->
+
+
+<script>
+(function () {
+  var STORE = "machine-checklist-v1";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {}
+  }
+
+  var boxes = [];
+  document.querySelectorAll(".group li").forEach(function (li) {
+    var section = li.closest(".group").querySelector("h2");
+    var key = ((section ? section.textContent : "") + "|" + li.textContent)
+      .trim().replace(/\s+/g, " ").toLowerCase().slice(0, 120);
+    var label = document.createElement("label");
+    label.className = "item";
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = !!saved[key];
+    var span = document.createElement("span");
+    while (li.firstChild) span.appendChild(li.firstChild);
+    label.appendChild(input);
+    label.appendChild(span);
+    li.appendChild(label);
+    input.addEventListener("change", function () {
+      if (input.checked) saved[key] = 1; else delete saved[key];
+      save();
+      update();
+    });
+    boxes.push(input);
+  });
+
+  var doneInk = getComputedStyle(document.documentElement).getPropertyValue("--done-ink").trim() || "#a68bea";
+  function hexToRgb(h) {
+    h = h.replace("#", "");
+    if (h.length === 3) h = h.split("").map(function (c) { return c + c; }).join("");
+    var n = parseInt(h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  var target = hexToRgb(doneInk);
+
+  function update() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var p = boxes.length ? done / boxes.length : 0;
+    var t = Math.min(1, Math.max(0, (p - 0.25) / 0.5));
+    var k = t * t * (3 - 2 * t);
+    var rgb = target.map(function (c) { return Math.round(255 + (c - 255) * k); });
+    var root = document.documentElement.style;
+    root.setProperty("--p", p.toFixed(3));
+    root.setProperty("--ink", "rgb(" + rgb.join(",") + ")");
+    document.getElementById("count").textContent = done + " of " + boxes.length + " done";
+  }
+  update();
+
+  document.getElementById("reset").addEventListener("click", function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    saved = {};
+    save();
+    update();
+  });
+
+  document.querySelectorAll("dialog.essay").forEach(function (d) {
+    var inner = document.createElement("div");
+    inner.className = "essay-inner";
+    while (d.firstChild) inner.appendChild(d.firstChild);
+    d.appendChild(inner);
+    var x = document.createElement("button");
+    x.className = "close";
+    x.type = "button";
+    x.setAttribute("aria-label", "close");
+    x.textContent = "x";
+    x.addEventListener("click", function () { d.close(); });
+    inner.appendChild(x);
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  });
+
+  document.querySelectorAll('nav.menu a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var d = document.getElementById(a.getAttribute("href").slice(1));
+      if (d && d.showModal) { e.preventDefault(); d.showModal(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
