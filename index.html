@@ -68,9 +68,7 @@
 
   /* ---------- top menu ---------- */
   nav.menu {
-    margin-bottom: clamp(28px, 3.5vw, 56px);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 75%, transparent);
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
@@ -90,7 +88,6 @@
   nav.menu a:first-child { justify-self: start; text-align: left; }
   nav.menu a:last-child  { justify-self: end;   text-align: right; }
   nav.menu a:hover, nav.menu a:focus-visible { text-decoration: underline; text-underline-offset: 5px; }
-  nav.menu { --line: color-mix(in srgb, var(--ink) 75%, transparent); }
 
   /* ---------- title ---------- */
   h1 {
@@ -99,7 +96,7 @@
     text-align: center;
     font-size: clamp(28px, 4.6vw, 84px);
     line-height: 1;
-    margin: clamp(32px, 4vw, 64px) 20px clamp(24px, 3vw, 44px);
+    margin: clamp(20px, 2.5vw, 40px) 20px clamp(32px, 4vw, 60px);
   }
   h1 .sparkle { width: .9em; height: .9em; display: inline-block; vertical-align: -0.12em; }
   h1 .nowrap { white-space: nowrap; }
@@ -108,7 +105,7 @@
   /* ---------- main layout ---------- */
   main {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: 4vw;
     padding: 0 clamp(20px, 5.5vw, 130px) 48px;
     align-items: center;
@@ -189,7 +186,7 @@
   /* ---------- swirl illustration ---------- */
   .swirl {
     justify-self: center;
-    width: min(100%, 520px);
+    width: 100%;
     aspect-ratio: 720 / 556;
     background: var(--ink);
     -webkit-mask: var(--swirl) center / contain no-repeat;
@@ -212,7 +209,7 @@
   dialog.essay::backdrop { background: rgba(40, 20, 60, .15); }
   dialog.essay .essay-inner {
     position: relative;
-    padding: 34px 34px 40px;
+    padding: 34px 40px 40px;
     overflow-y: auto;
     max-height: 82vh;
   }
@@ -227,7 +224,6 @@
     font-size: clamp(15px, 1.05vw, 18px);
     line-height: 1.45;
     margin: 0 0 1.1em;
-    max-width: 75ch;
   }
   dialog.essay a { color: inherit; }
   dialog.essay h3 {
@@ -237,7 +233,7 @@
     margin: 1.6em 0 .4em;
   }
   dialog.essay h2 + h3 { margin-top: 0; }
-  dialog.essay ul.sources { margin: 0 0 1.8em; padding-left: 1.2em; max-width: 80ch; }
+  dialog.essay ul.sources { margin: 0 0 1.8em; padding-left: 1.2em; }
   dialog.essay ul.sources li {
     font-size: clamp(15px, 1.05vw, 18px);
     line-height: 1.4;
@@ -286,18 +282,18 @@
 <div class="bg" aria-hidden="true"></div>
 <div class="wash" aria-hidden="true"></div>
 
-<h1>
-  <span class="nowrap" aria-hidden="true"><svg class="sparkle" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg><span class="dots">˚.</span></span>
-  How to Avoid Being Known by the
-  <span class="nowrap">Machine <span class="dots" aria-hidden="true">˚.</span><svg aria-hidden="true" class="sparkle" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg></span>
-</h1>
-
 <!-- ===================== MENU ===================== -->
 <nav class="menu">
   <a href="#knows">What the Machine Knows</a>
   <a href="#matters">Why It Matters</a>
   <a href="#sources">Sources</a>
 </nav>
+
+<h1>
+  <span class="nowrap" aria-hidden="true"><svg class="sparkle" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg><span class="dots">˚.</span></span>
+  How to Avoid Being Known by the
+  <span class="nowrap">Machine <span class="dots" aria-hidden="true">˚.</span><svg aria-hidden="true" class="sparkle" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg></span>
+</h1>
 
 <main>
   <div class="panel" id="checklist">
@@ -440,7 +436,7 @@
 
 <!-- ===================== VERSION ===================== -->
 <footer class="version">
-  <span>version 2.8</span>
+  <span>version 3.4</span>
   <span>last updated November 29, 2026</span>
 </footer>
 
