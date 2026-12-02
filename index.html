@@ -66,15 +66,27 @@
     transition: opacity .8s ease;
   }
 
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+    opacity: .09;
+  }
+
   /* ---------- top menu ---------- */
   nav.menu {
-    border-bottom: 1px solid color-mix(in srgb, var(--ink) 75%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--ink) 80%, transparent);
+    border-radius: 999px;
+    margin: 0 clamp(20px, 5.5vw, 130px) clamp(18px, 2vw, 28px);
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
     align-items: center;
     gap: 16px;
-    padding: 0 clamp(20px, 5.5vw, 130px);
+    padding: 0 clamp(24px, 2.6vw, 44px);
   }
   nav.menu a {
     color: inherit;
@@ -96,11 +108,18 @@
     text-align: center;
     font-size: clamp(28px, 4.6vw, 84px);
     line-height: 1;
-    margin: clamp(20px, 2.5vw, 40px) 20px clamp(32px, 4vw, 60px);
+    margin: clamp(28px, 3.5vw, 56px) clamp(20px, 5.5vw, 130px) clamp(22px, 2.4vw, 36px);
   }
   h1 .sparkle { width: .9em; height: .9em; display: inline-block; vertical-align: -0.12em; }
   h1 .nowrap { white-space: nowrap; }
   h1 .dots { font-size: .8em; letter-spacing: .05em; }
+  .tagline {
+    text-align: left;
+    font-size: clamp(15px, 1.2vw, 20px);
+    line-height: 1.45;
+    margin: 0 clamp(20px, 5.5vw, 130px) clamp(32px, 4vw, 60px);
+    opacity: .95;
+  }
 
   /* ---------- main layout ---------- */
   main {
@@ -146,6 +165,7 @@
     cursor: pointer;
     font-size: clamp(15px, 1.05vw, 18px);
     line-height: 1.3;
+    overflow-wrap: anywhere;
   }
   .item input {
     appearance: none;
@@ -203,10 +223,19 @@
     max-height: 82vh;
     background: #fff;
     color: var(--popup-ink);
-    box-shadow: 0 10px 60px rgba(40, 10, 60, .25);
+    box-shadow:
+      0 0 30px 2px rgba(166, 139, 234, .35),
+      0 0 90px 16px rgba(125, 90, 166, .25),
+      0 0 200px 50px rgba(196, 96, 143, .15);
     overflow: hidden;
   }
-  dialog.essay::backdrop { background: rgba(40, 20, 60, .15); }
+  dialog.essay[open] { animation: popIn .35s ease-out; }
+  dialog.essay::backdrop {
+    background: radial-gradient(ellipse at center, rgba(125, 90, 166, .25) 0%, rgba(90, 50, 140, .16) 45%, rgba(40, 20, 60, .12) 100%);
+    animation: glowIn .35s ease-out;
+  }
+  @keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+  @keyframes glowIn { from { opacity: 0; } to { opacity: 1; } }
   dialog.essay .essay-inner {
     position: relative;
     padding: 34px 40px 40px;
@@ -264,12 +293,28 @@
 
   /* ---------- small screens ---------- */
   @media (max-width: 800px) {
-    main { grid-template-columns: 1fr; }
+    main { grid-template-columns: minmax(0, 1fr); }
+    h1, .tagline { text-align: center; }
     .swirl { order: -1; width: 60%; }
     .panel { height: auto; overflow: visible; padding: 24px 20px; }
-    nav.menu { padding: 0 20px; gap: 10px; }
-    nav.menu a { font-size: 13px; padding: 16px 0; }
+    nav.menu { margin: 0 20px 18px; padding: 0 18px; gap: 10px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-auto-flow: row; }
+    nav.menu a { font-size: 12px; padding: 16px 0; white-space: nowrap; }
     footer.version { padding: 16px 20px 24px; }
+  }
+
+  @media (max-width: 420px) {
+    nav.menu { gap: 8px; padding: 0 14px; }
+    nav.menu a { font-size: 11px; }
+  }
+
+  @media (max-width: 360px) {
+    nav.menu { gap: 6px; padding: 0 12px; }
+    nav.menu a { font-size: 10px; }
+  }
+
+  @media (max-width: 340px) {
+    nav.menu { padding: 0 9px; }
+    nav.menu a { font-size: 9.5px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -281,19 +326,21 @@
 
 <div class="bg" aria-hidden="true"></div>
 <div class="wash" aria-hidden="true"></div>
-
-<!-- ===================== MENU ===================== -->
-<nav class="menu">
-  <a href="#knows">What the Machine Knows</a>
-  <a href="#matters">Why It Matters</a>
-  <a href="#sources">Sources</a>
-</nav>
+<div class="grain" aria-hidden="true"></div>
 
 <h1>
   <span class="nowrap" aria-hidden="true"><svg class="sparkle" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg><span class="dots">˚.</span></span>
   How to Avoid Being Known by the
   <span class="nowrap">Machine <span class="dots" aria-hidden="true">˚.</span><svg aria-hidden="true" class="sparkle" viewBox="0 0 100 100"><path fill="currentColor" d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></svg></span>
 </h1>
+<!-- ===================== MENU ===================== -->
+<nav class="menu">
+  <a href="#knows">WHAT IT KNOWS</a>
+  <a href="#matters">WHY IT MATTERS</a>
+  <a href="#sources">SOURCES</a>
+</nav>
+
+<p class="tagline">A non-exhaustive list of ways to better secure your data, evade surveillance, and drift into the freedom of the unknown.</p>
 
 <main>
   <div class="panel" id="checklist">
@@ -314,7 +361,7 @@
     <section class="group">
       <h2>Devices/Phones</h2>
       <ul>
-        <li>Turn off location/gps for all apps.</li>
+        <li>Turn off location/GPS for all apps.</li>
         <li>Audit all of your device’s permissions across apps.</li>
         <li>Disable any voice-to-text features (including Siri,etc.).</li>
         <li>Avoid using Smart TVs, especially LG and Samsung.</li>
@@ -436,8 +483,8 @@
 
 <!-- ===================== VERSION ===================== -->
 <footer class="version">
-  <span>version 3.4</span>
-  <span>last updated November 29, 2026</span>
+  <span>version 4.3</span>
+  <span>last updated December 1, 2026</span>
 </footer>
 
 
